@@ -50,10 +50,18 @@
   },
   "entity": {
     "sensor": {
-      "energy": { "name": "Gasverbrauch" },
-      "power": { "name": "Aktuelle Leistung" },
-      "volume": { "name": "Gasmenge" },
-      "cost": { "name": "Gaskosten" }
+      "energy": {
+        "name": "Gasverbrauch aus Impulszähler"
+      },
+      "power": {
+        "name": "Aktuelle Leistung"
+      },
+      "volume": {
+        "name": "Gasmenge aus Impulszähler"
+      },
+      "cost": {
+        "name": "Gaskosten aus Impulszähler"
+      }
     }
   }
 }

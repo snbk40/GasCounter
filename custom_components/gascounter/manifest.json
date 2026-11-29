@@ -1,7 +1,9 @@
 {
   "domain": "gascounter",
   "name": "GasCounter",
-  "codeowners": ["@snbk40"],
+  "codeowners": [
+    "@snbk40"
+  ],
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/snbk40/GasCounter",
@@ -9,5 +11,5 @@
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/snbk40/GasCounter/issues",
   "requirements": [],
-  "version": "0.1.0"
+  "version": "0.1.1"
 }

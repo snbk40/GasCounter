@@ -8,17 +8,17 @@ It works with any entity that counts the meter's pulses. That can be a `counter`
 
 | Sensor | Unit | Description |
 |---|---|---|
-| Gas used | kWh | Accumulated energy: pulses × m³ per pulse × kWh per m³. Can be added to the Energy dashboard. |
+| Gas used from pulse counter | kWh | Accumulated energy: pulses × m³ per pulse × kWh per m³. Can be added to the Energy dashboard. |
 | Live power | kW | Current gas power, worked out from the time between the last two pulses. |
-| Gas volume | m³ | Accumulated gas volume. |
-| Gas cost | your currency | Accumulated cost: each kWh used × the price per kWh at that time. |
+| Gas volume from pulse counter | m³ | Accumulated gas volume. |
+| Gas cost from pulse counter | your currency | Accumulated cost: each kWh used × the price per kWh at that time. |
 
 ## Configuration
 
 Go to **Settings → Devices & services → Add integration → GasCounter** and enter:
 
 - **Counter entity**: the entity that counts the meter pulses.
-- **Price per kWh of gas**: used for the Gas cost sensor.
+- **Price per kWh of gas**: used for the "Gas cost from pulse counter" sensor.
 - **kWh per m³ of gas** (default 11.47): calorific value × conversion factor (Brennwert × Zustandszahl) from your gas bill.
 - **m³ of gas per counter pulse** (default 0.01): printed on the meter.
 

@@ -50,10 +50,18 @@
   },
   "entity": {
     "sensor": {
-      "energy": { "name": "Gas used" },
-      "power": { "name": "Live power" },
-      "volume": { "name": "Gas volume" },
-      "cost": { "name": "Gas cost" }
+      "energy": {
+        "name": "Gas used from pulse counter"
+      },
+      "power": {
+        "name": "Live power"
+      },
+      "volume": {
+        "name": "Gas volume from pulse counter"
+      },
+      "cost": {
+        "name": "Gas cost from pulse counter"
+      }
     }
   }
 }

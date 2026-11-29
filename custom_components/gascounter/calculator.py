@@ -30,6 +30,9 @@ class GasCalculator:
     # since then. None until a reading has been entered.
     meter_reading_m3: float | None = None
     manual_reading_m3: float | None = None
+    # First manually entered reading: the baseline for the volume derived
+    # from manual readings only (independent of the pulse counter).
+    first_manual_reading_m3: float | None = None
 
     @property
     def kwh_per_pulse(self) -> float:
@@ -98,8 +101,17 @@ class GasCalculator:
         self.power_kw = new_power
         return True
 
+    @property
+    def manual_volume_m3(self) -> float | None:
+        """Gas used according to manual readings: latest minus first."""
+        if self.manual_reading_m3 is None or self.first_manual_reading_m3 is None:
+            return None
+        return self.manual_reading_m3 - self.first_manual_reading_m3
+
     def set_meter_reading(self, reading_m3: float) -> None:
         """Set the meter reading to a value read off the gas meter."""
+        if self.first_manual_reading_m3 is None:
+            self.first_manual_reading_m3 = reading_m3
         self.manual_reading_m3 = reading_m3
         self.meter_reading_m3 = reading_m3
 
@@ -112,6 +124,7 @@ class GasCalculator:
             "last_counter": self.last_counter,
             "meter_reading_m3": self.meter_reading_m3,
             "manual_reading_m3": self.manual_reading_m3,
+            "first_manual_reading_m3": self.first_manual_reading_m3,
             "last_pulse_time": (
                 self.last_pulse_time.isoformat() if self.last_pulse_time else None
             ),
@@ -128,6 +141,8 @@ class GasCalculator:
         self.meter_reading_m3 = None if reading is None else float(reading)
         manual = data.get("manual_reading_m3")
         self.manual_reading_m3 = None if manual is None else float(manual)
+        first = data.get("first_manual_reading_m3", manual)
+        self.first_manual_reading_m3 = None if first is None else float(first)
         last_pulse = data.get("last_pulse_time")
         self.last_pulse_time = datetime.fromisoformat(last_pulse) if last_pulse else None
         self.power_kw = 0.0

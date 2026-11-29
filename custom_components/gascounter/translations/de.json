@@ -64,6 +64,9 @@
       },
       "meter_reading": {
         "name": "Gaszählerstand aus Impulszähler"
+      },
+      "manual_volume": {
+        "name": "Gasmenge aus manueller Ablesung"
       }
     },
     "number": {

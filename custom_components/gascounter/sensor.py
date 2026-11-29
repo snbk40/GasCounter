@@ -74,6 +74,16 @@ SENSORS: tuple[GasCounterSensorDescription, ...] = (
         suggested_display_precision=3,
         value_fn=lambda calc: calc.meter_reading_m3,
     ),
+    GasCounterSensorDescription(
+        key="manual_volume",
+        translation_key="manual_volume",
+        device_class=SensorDeviceClass.GAS,
+        # TOTAL: a corrected (lower) reading lowers this volume again.
+        state_class=SensorStateClass.TOTAL,
+        native_unit_of_measurement=UnitOfVolume.CUBIC_METERS,
+        suggested_display_precision=3,
+        value_fn=lambda calc: calc.manual_volume_m3,
+    ),
 )
 
 

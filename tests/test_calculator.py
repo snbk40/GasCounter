@@ -137,3 +137,19 @@ def test_meter_reading_survives_restart():
     restored.restore(calc.as_dict())
     assert restored.meter_reading_m3 == pytest.approx(100.05)
     assert restored.manual_reading_m3 == 100.0
+
+
+def test_manual_volume_is_separate_from_pulse_volume():
+    calc = make()
+    assert calc.manual_volume_m3 is None
+    calc.update_counter(0, T0)
+    calc.set_meter_reading(1000.0)
+    assert calc.manual_volume_m3 == 0
+    calc.update_counter(50, T0 + timedelta(minutes=1))  # 0.5 m³ by pulses
+    assert calc.manual_volume_m3 == 0  # pulses don't change it
+    calc.set_meter_reading(1002.0)
+    assert calc.manual_volume_m3 == pytest.approx(2.0)
+    assert calc.volume_m3 == pytest.approx(0.5)  # unaffected by readings
+    restored = make()
+    restored.restore(calc.as_dict())
+    assert restored.manual_volume_m3 == pytest.approx(2.0)

@@ -13,12 +13,15 @@ It works with any entity that counts the meter's pulses. That can be a `counter`
 | Gas volume from pulse counter | m³ | Accumulated gas volume. |
 | Gas cost from pulse counter | your currency | Accumulated cost: each kWh used × the price per kWh at that time. |
 | Gas meter reading from pulse counter | m³ | The reading your gas meter should show: the last manually entered reading plus the gas counted since. Unknown until you enter a reading. |
+| Gas volume from manual reading | m³ | Gas used according to your manual readings only: latest entered reading − first entered reading. Independent of the pulse counter. |
 
 ## Entering a meter reading
 
 The **Manually enter a meter reading** input box (m³) takes the reading shown on your gas meter. From then on, the *Gas meter reading from pulse counter* sensor counts up from that value with each pulse. Enter a new reading at any time to correct drift, e.g. after missed pulses. The input box shows the last reading you entered.
 
-Entering a reading doesn't change the gas used, volume or cost totals.
+The *Gas volume from manual reading* sensor is calculated from the entered readings alone (latest − first), so you can compare it with *Gas volume from pulse counter* to see whether pulses are being missed.
+
+Entering a reading doesn't change the pulse-counter totals (gas used, volume, cost).
 
 ## Configuration
 

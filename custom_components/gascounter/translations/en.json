@@ -64,6 +64,9 @@
       },
       "meter_reading": {
         "name": "Gas meter reading from pulse counter"
+      },
+      "manual_volume": {
+        "name": "Gas volume from manual reading"
       }
     },
     "number": {

@@ -13,20 +13,18 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.const import UnitOfEnergy, UnitOfPower, UnitOfVolume
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import GasCounterConfigEntry
 from .calculator import GasCalculator
-from .const import DOMAIN
-from .meter import GasMeter
+from .meter import GasMeter, device_info
 
 
 @dataclass(frozen=True, kw_only=True)
 class GasCounterSensorDescription(SensorEntityDescription):
     """Describes a GasCounter sensor."""
 
-    value_fn: Callable[[GasCalculator], float]
+    value_fn: Callable[[GasCalculator], float | None]
 
 
 SENSORS: tuple[GasCounterSensorDescription, ...] = (
@@ -65,6 +63,17 @@ SENSORS: tuple[GasCounterSensorDescription, ...] = (
         suggested_display_precision=2,
         value_fn=lambda calc: calc.cost,
     ),
+    GasCounterSensorDescription(
+        key="meter_reading",
+        translation_key="meter_reading",
+        device_class=SensorDeviceClass.GAS,
+        # TOTAL rather than TOTAL_INCREASING: correcting the reading
+        # downwards must not be mistaken for a meter reset.
+        state_class=SensorStateClass.TOTAL,
+        native_unit_of_measurement=UnitOfVolume.CUBIC_METERS,
+        suggested_display_precision=3,
+        value_fn=lambda calc: calc.meter_reading_m3,
+    ),
 )
 
 
@@ -91,18 +100,12 @@ class GasCounterSensor(SensorEntity):
         self._meter = meter
         entry = meter.entry
         self._attr_unique_id = f"{entry.entry_id}_{description.key}"
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, entry.entry_id)},
-            name=entry.title,
-            manufacturer="GasCounter",
-            model="Pulse gas meter",
-            entry_type=DeviceEntryType.SERVICE,
-        )
+        self._attr_device_info = device_info(entry)
         if description.device_class is SensorDeviceClass.MONETARY:
             self._attr_native_unit_of_measurement = meter.hass.config.currency
 
     @property
-    def native_value(self) -> float:
+    def native_value(self) -> float | None:
         """Return the current value."""
         return self.entity_description.value_fn(self._meter.calc)
 

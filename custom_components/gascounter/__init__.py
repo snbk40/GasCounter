@@ -10,7 +10,7 @@ from homeassistant.helpers.storage import Store
 from .const import STORAGE_VERSION
 from .meter import GasMeter, storage_key
 
-PLATFORMS: list[Platform] = [Platform.SENSOR]
+PLATFORMS: list[Platform] = [Platform.NUMBER, Platform.SENSOR]
 
 type GasCounterConfigEntry = ConfigEntry[GasMeter]
 

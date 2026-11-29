@@ -26,6 +26,10 @@ class GasCalculator:
     power_kw: float = 0.0
     last_counter: float | None = None
     last_pulse_time: datetime | None = None
+    # Meter reading: the last manually entered reading plus the gas counted
+    # since then. None until a reading has been entered.
+    meter_reading_m3: float | None = None
+    manual_reading_m3: float | None = None
 
     @property
     def kwh_per_pulse(self) -> float:
@@ -60,6 +64,8 @@ class GasCalculator:
         self.volume_m3 += volume
         self.energy_kwh += energy
         self.cost += energy * self.price_per_kwh
+        if self.meter_reading_m3 is not None:
+            self.meter_reading_m3 += volume
 
         if when is not None:
             if self.last_pulse_time is not None:
@@ -92,6 +98,11 @@ class GasCalculator:
         self.power_kw = new_power
         return True
 
+    def set_meter_reading(self, reading_m3: float) -> None:
+        """Set the meter reading to a value read off the gas meter."""
+        self.manual_reading_m3 = reading_m3
+        self.meter_reading_m3 = reading_m3
+
     def as_dict(self) -> dict[str, Any]:
         """Serialize the persistent state."""
         return {
@@ -99,6 +110,8 @@ class GasCalculator:
             "energy_kwh": self.energy_kwh,
             "cost": self.cost,
             "last_counter": self.last_counter,
+            "meter_reading_m3": self.meter_reading_m3,
+            "manual_reading_m3": self.manual_reading_m3,
             "last_pulse_time": (
                 self.last_pulse_time.isoformat() if self.last_pulse_time else None
             ),
@@ -111,6 +124,10 @@ class GasCalculator:
         self.cost = float(data.get("cost", 0.0))
         last_counter = data.get("last_counter")
         self.last_counter = None if last_counter is None else float(last_counter)
+        reading = data.get("meter_reading_m3")
+        self.meter_reading_m3 = None if reading is None else float(reading)
+        manual = data.get("manual_reading_m3")
+        self.manual_reading_m3 = None if manual is None else float(manual)
         last_pulse = data.get("last_pulse_time")
         self.last_pulse_time = datetime.fromisoformat(last_pulse) if last_pulse else None
         self.power_kw = 0.0

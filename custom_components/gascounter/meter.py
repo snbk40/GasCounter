@@ -10,6 +10,7 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import Event, EventStateChangedData, HomeAssistant, State, callback
+from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.event import (
     async_track_state_change_event,
     async_track_time_interval,
@@ -30,6 +31,17 @@ from .const import (
 )
 
 _LOGGER = logging.getLogger(__name__)
+
+
+def device_info(entry: ConfigEntry) -> DeviceInfo:
+    """Return the device all GasCounter entities of an entry belong to."""
+    return DeviceInfo(
+        identifiers={(DOMAIN, entry.entry_id)},
+        name=entry.title,
+        manufacturer="GasCounter",
+        model="Pulse gas meter",
+        entry_type=DeviceEntryType.SERVICE,
+    )
 
 
 def storage_key(entry_id: str) -> str:
@@ -114,6 +126,13 @@ class GasMeter:
             self._listeners.remove(listener)
 
         return remove
+
+    @callback
+    def async_set_meter_reading(self, reading_m3: float) -> None:
+        """Set the meter reading to a value read off the gas meter."""
+        self.calc.set_meter_reading(reading_m3)
+        self._schedule_save()
+        self._notify()
 
     @callback
     def _notify(self) -> None:

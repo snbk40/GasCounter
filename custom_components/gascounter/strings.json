@@ -61,6 +61,14 @@
       },
       "cost": {
         "name": "Gas cost from pulse counter"
+      },
+      "meter_reading": {
+        "name": "Gas meter reading from pulse counter"
+      }
+    },
+    "number": {
+      "manual_meter_reading": {
+        "name": "Manually enter a meter reading"
       }
     }
   }

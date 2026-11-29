@@ -104,3 +104,36 @@ def test_round_trip_persistence():
     # Pulses counted while stopped are added on the next reading.
     restored.update_counter(52, None)
     assert restored.volume_m3 == pytest.approx(0.52)
+
+
+def test_meter_reading_unknown_until_entered():
+    calc = make()
+    calc.update_counter(0, T0)
+    calc.update_counter(10, T0 + timedelta(minutes=1))
+    assert calc.meter_reading_m3 is None
+
+
+def test_meter_reading_counts_up_from_entered_value():
+    calc = make()
+    calc.update_counter(0, T0)
+    calc.set_meter_reading(12345.678)
+    calc.update_counter(25, T0 + timedelta(minutes=1))
+    assert calc.meter_reading_m3 == pytest.approx(12345.928)
+    assert calc.manual_reading_m3 == 12345.678
+    # Usage totals are not affected by entering a reading.
+    assert calc.volume_m3 == pytest.approx(0.25)
+    # A correction downwards is taken as is.
+    calc.set_meter_reading(12340.0)
+    calc.update_counter(26, T0 + timedelta(minutes=2))
+    assert calc.meter_reading_m3 == pytest.approx(12340.01)
+
+
+def test_meter_reading_survives_restart():
+    calc = make()
+    calc.update_counter(0, T0)
+    calc.set_meter_reading(100.0)
+    calc.update_counter(5, T0 + timedelta(minutes=1))
+    restored = make()
+    restored.restore(calc.as_dict())
+    assert restored.meter_reading_m3 == pytest.approx(100.05)
+    assert restored.manual_reading_m3 == 100.0

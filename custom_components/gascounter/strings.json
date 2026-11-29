@@ -1,0 +1,59 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up GasCounter",
+        "description": "Calculate gas usage, cost and live power from a pulse counter on your gas meter.",
+        "data": {
+          "name": "Name",
+          "counter_entity": "Counter entity",
+          "price_per_kwh": "Price per kWh of gas",
+          "kwh_per_m3": "kWh per m³ of gas",
+          "m3_per_pulse": "m³ of gas per counter pulse"
+        },
+        "data_description": {
+          "counter_entity": "The entity that counts the pulses of your gas meter.",
+          "price_per_kwh": "Used for the gas cost sensor. Changing it only affects gas used afterwards.",
+          "kwh_per_m3": "Calorific value × conversion factor (Brennwert × Zustandszahl) from your gas bill.",
+          "m3_per_pulse": "Gas volume per pulse, printed on the meter (often 0.01 m³)."
+        }
+      }
+    },
+    "error": {
+      "must_be_positive": "Must be greater than 0."
+    },
+    "abort": {
+      "already_configured": "This counter entity is already used by a GasCounter."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "GasCounter settings",
+        "data": {
+          "counter_entity": "Counter entity",
+          "price_per_kwh": "Price per kWh of gas",
+          "kwh_per_m3": "kWh per m³ of gas",
+          "m3_per_pulse": "m³ of gas per counter pulse"
+        },
+        "data_description": {
+          "counter_entity": "The entity that counts the pulses of your gas meter.",
+          "price_per_kwh": "Used for the gas cost sensor. Changing it only affects gas used afterwards.",
+          "kwh_per_m3": "Calorific value × conversion factor (Brennwert × Zustandszahl) from your gas bill.",
+          "m3_per_pulse": "Gas volume per pulse, printed on the meter (often 0.01 m³)."
+        }
+      }
+    },
+    "error": {
+      "must_be_positive": "Must be greater than 0."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "energy": { "name": "Gas used" },
+      "power": { "name": "Live power" },
+      "volume": { "name": "Gas volume" },
+      "cost": { "name": "Gas cost" }
+    }
+  }
+}

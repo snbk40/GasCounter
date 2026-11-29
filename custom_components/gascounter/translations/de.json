@@ -1,0 +1,59 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "GasCounter einrichten",
+        "description": "Berechnet Gasverbrauch, Kosten und aktuelle Leistung aus einem Impulszähler am Gaszähler.",
+        "data": {
+          "name": "Name",
+          "counter_entity": "Zähler-Entität",
+          "price_per_kwh": "Preis pro kWh Gas",
+          "kwh_per_m3": "kWh pro m³ Gas",
+          "m3_per_pulse": "m³ Gas pro Zählerimpuls"
+        },
+        "data_description": {
+          "counter_entity": "Die Entität, die die Impulse des Gaszählers zählt.",
+          "price_per_kwh": "Für den Gaskosten-Sensor. Eine Änderung wirkt sich nur auf danach verbrauchtes Gas aus.",
+          "kwh_per_m3": "Brennwert × Zustandszahl laut Gasrechnung.",
+          "m3_per_pulse": "Gasmenge pro Impuls, steht auf dem Zähler (meist 0,01 m³)."
+        }
+      }
+    },
+    "error": {
+      "must_be_positive": "Muss größer als 0 sein."
+    },
+    "abort": {
+      "already_configured": "Diese Zähler-Entität wird bereits von einem GasCounter verwendet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "GasCounter-Einstellungen",
+        "data": {
+          "counter_entity": "Zähler-Entität",
+          "price_per_kwh": "Preis pro kWh Gas",
+          "kwh_per_m3": "kWh pro m³ Gas",
+          "m3_per_pulse": "m³ Gas pro Zählerimpuls"
+        },
+        "data_description": {
+          "counter_entity": "Die Entität, die die Impulse des Gaszählers zählt.",
+          "price_per_kwh": "Für den Gaskosten-Sensor. Eine Änderung wirkt sich nur auf danach verbrauchtes Gas aus.",
+          "kwh_per_m3": "Brennwert × Zustandszahl laut Gasrechnung.",
+          "m3_per_pulse": "Gasmenge pro Impuls, steht auf dem Zähler (meist 0,01 m³)."
+        }
+      }
+    },
+    "error": {
+      "must_be_positive": "Muss größer als 0 sein."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "energy": { "name": "Gasverbrauch" },
+      "power": { "name": "Aktuelle Leistung" },
+      "volume": { "name": "Gasmenge" },
+      "cost": { "name": "Gaskosten" }
+    }
+  }
+}
